@@ -10,7 +10,7 @@
     "esbuild": "npm run esbuild-base -- --sourcemap",
     "watch": "npm run esbuild-base -- --sourcemap --watch",
     "typecheck": "tsc -p ./ --noEmit",
-    "lint": "eslint src",
+    "lint": "oxlint --deny-warnings src",
     "format": "prettier --write \"src/**/*.ts\"",
     "test": "vitest run",
     "check": "npm run typecheck && npm run lint && npm test"
@@ -106,16 +106,13 @@
     "node-html-parser": "^6.1.13"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/mustache": "^4.2.6",
     "@types/node": "^22.20.7",
     "@types/vscode": "^1.95.0",
     "esbuild": "^0.28.2",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
+    "oxlint": "^1.96.0",
     "prettier": "^3.10.2",
     "typescript": "<6.1",
-    "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2"
   }
 }
