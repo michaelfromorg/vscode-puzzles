@@ -1,16 +1,15 @@
-// src/templates.ts
+import Mustache from "mustache";
+import { Problem } from "./types";
 
 export const templates = {
   /**
    * Markdown template for problem descriptions
    */
-  markdown: `# {{ title }} (by [Puzzles](https://github.com/michaelfromyeg/vscode-puzzles))
+  markdown: `# {{ title }}
 
-Created: {{ date }}
+Created: {{ date }} by [Puzzles](https://github.com/michaelfromorg/vscode-puzzles)
 
-Source: {{ source }}
-
-ID: {{ id }}
+Source: [{{ source }} {{ id }}]({{{ url }}})
 
 ## Puzzle
 
@@ -158,4 +157,18 @@ export function getFileExtension(language: keyof typeof templates): string {
  */
 export function getSupportedLanguages(): (keyof typeof templates)[] {
   return ["python", "javascript", "typescript", "java", "cpp"];
+}
+
+export function renderProblemMarkdown(
+  problem: Problem,
+  createdOn: string,
+): string {
+  // The output is Markdown, so skip Mustache's default HTML escaping, which
+  // would turn "Euler's" into "Euler&#39;s" and dates into "12&#x2F;6".
+  return Mustache.render(
+    templates.markdown,
+    { ...problem, date: createdOn },
+    {},
+    { escape: (value: string) => value },
+  );
 }

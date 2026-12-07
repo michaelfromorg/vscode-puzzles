@@ -1,22 +1,13 @@
 export interface Problem {
-  id: string | number;
-  problem: string;
   source: ProblemSource;
-}
-
-export type ProblemSource =
-  | "reddit"
-  | "projectEuler"
-  | "codingBat"
-  | "adventOfCode";
-
-export interface ProblemTemplate {
+  id: string;
   title: string;
-  date: string;
-  source: string;
-  id: string | number;
+  url: string;
+  /** The puzzle statement, as Markdown. */
   problem: string;
 }
+
+export type ProblemSource = "projectEuler" | "codingBat" | "adventOfCode";
 
 export type SupportedLanguage =
   | "python"

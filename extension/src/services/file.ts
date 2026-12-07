@@ -1,10 +1,9 @@
 import * as fs from "fs";
-import Mustache from "mustache";
 import * as path from "path";
 import * as vscode from "vscode";
 import { Config } from "../config";
-import { templates } from "../templates";
-import { Problem, ProblemTemplate } from "../types";
+import { renderProblemMarkdown, templates } from "../templates";
+import { Problem } from "../types";
 import { Logger } from "../utils/logger";
 
 interface CreateProblemOptions {
@@ -74,15 +73,10 @@ export class FileService {
     workspaceFolder: string,
     options: CreateProblemOptions = {},
   ): Promise<void> {
-    const template: ProblemTemplate = {
-      title: "Today's Puzzle",
-      date: new Date().toLocaleDateString(),
-      source: problem.source,
-      id: problem.id,
-      problem: problem.problem,
-    };
-
-    const markdown = Mustache.render(templates.markdown, template);
+    const markdown = renderProblemMarkdown(
+      problem,
+      this.formatDate(new Date()),
+    );
     const code = templates[Config.getDefaultLanguage()];
 
     const files = [
@@ -119,8 +113,7 @@ export class FileService {
 
   private getFileName(problem: Problem, extension: string): string {
     if (problem.source === "adventOfCode") {
-      console.log(problem.id);
-      const [_, dayNumber] = problem.id.toString().split("/");
+      const [, dayNumber] = problem.id.split("/");
       if (!dayNumber) {
         throw new Error("Invalid Advent of Code problem ID");
       }
