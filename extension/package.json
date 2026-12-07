@@ -60,15 +60,6 @@
           ],
           "default": "python",
           "description": "Default programming language for puzzle solutions"
-        },
-        "puzzles.templateFormat": {
-          "type": "string",
-          "enum": [
-            "markdown",
-            "text"
-          ],
-          "default": "markdown",
-          "description": "Format for problem description files"
         }
       }
     },

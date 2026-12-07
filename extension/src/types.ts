@@ -20,4 +20,3 @@ export type ProblemSource =
 
 export type SupportedLanguage =
   "python" | "javascript" | "typescript" | "java" | "cpp";
-export type TemplateFormat = "markdown" | "text";

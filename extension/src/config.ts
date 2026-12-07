@@ -1,5 +1,13 @@
 import * as vscode from "vscode";
-import { SupportedLanguage, TemplateFormat } from "./types";
+import { SupportedLanguage } from "./types";
+
+const SUPPORTED_LANGUAGES: readonly SupportedLanguage[] = [
+  "python",
+  "javascript",
+  "typescript",
+  "java",
+  "cpp",
+];
 
 export class Config {
   private static readonly SECTION = "puzzles";
@@ -7,62 +15,20 @@ export class Config {
   static getDefaultLanguage(): SupportedLanguage {
     const language = vscode.workspace
       .getConfiguration(this.SECTION)
-      .get<SupportedLanguage>("defaultLanguage", "python");
+      .get<string>("defaultLanguage", "python");
 
-    // Runtime check to ensure type safety
-    if (!this.isSupportedLanguage(language)) {
+    // settings.json is hand-editable, so the value may be anything.
+    if (!SUPPORTED_LANGUAGES.includes(language as SupportedLanguage)) {
       vscode.window.showWarningMessage(
         `Unsupported language: ${language}. Falling back to Python.`,
       );
       return "python";
     }
 
-    return language;
+    return language as SupportedLanguage;
   }
 
-  static getTemplateFormat(): TemplateFormat {
-    const format = vscode.workspace
-      .getConfiguration(this.SECTION)
-      .get<TemplateFormat>("templateFormat", "markdown");
-
-    // Runtime check to ensure type safety
-    if (!this.isTemplateFormat(format)) {
-      vscode.window.showWarningMessage(
-        `Unsupported template format: ${format}. Falling back to markdown.`,
-      );
-      return "markdown";
-    }
-
-    return format;
-  }
-
-  private static isSupportedLanguage(lang: unknown): lang is SupportedLanguage {
-    const supportedLanguages: SupportedLanguage[] = [
-      "python",
-      "javascript",
-      "typescript",
-      "java",
-      "cpp",
-    ];
-    return (
-      typeof lang === "string" &&
-      supportedLanguages.includes(lang as SupportedLanguage)
-    );
-  }
-
-  private static isTemplateFormat(format: unknown): format is TemplateFormat {
-    const supportedFormats: TemplateFormat[] = ["markdown", "text"];
-    return (
-      typeof format === "string" &&
-      supportedFormats.includes(format as TemplateFormat)
-    );
-  }
-
-  static getSupportedLanguages(): SupportedLanguage[] {
-    return ["python", "javascript", "typescript", "java", "cpp"];
-  }
-
-  static getSupportedFormats(): TemplateFormat[] {
-    return ["markdown", "text"];
+  static getSupportedLanguages(): readonly SupportedLanguage[] {
+    return SUPPORTED_LANGUAGES;
   }
 }

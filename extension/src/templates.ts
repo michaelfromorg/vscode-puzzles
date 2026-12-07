@@ -138,27 +138,6 @@ int main() {
 `,
 } as const;
 
-/**
- * Get the file extension for a given language
- */
-export function getFileExtension(language: keyof typeof templates): string {
-  const extensions: Record<string, string> = {
-    python: "py",
-    javascript: "js",
-    typescript: "ts",
-    java: "java",
-    cpp: "cpp",
-  };
-  return extensions[language] || "txt";
-}
-
-/**
- * Get all supported languages
- */
-export function getSupportedLanguages(): (keyof typeof templates)[] {
-  return ["python", "javascript", "typescript", "java", "cpp"];
-}
-
 export function renderProblemMarkdown(
   problem: Problem,
   createdOn: string,
