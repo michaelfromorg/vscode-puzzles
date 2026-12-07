@@ -2,7 +2,8 @@ import * as fs from "fs";
 import * as path from "path";
 import * as vscode from "vscode";
 import { Config } from "../config";
-import { renderProblemMarkdown, templates } from "../templates";
+import { problemFiles } from "../problemFiles";
+import { renderProblemMarkdown } from "../templates";
 import { Problem } from "../types";
 import { writeFileIfMissing } from "../utils/fs";
 import { Logger } from "../utils/logger";
@@ -79,20 +80,20 @@ export class FileService {
       problem,
       this.formatDate(new Date()),
     );
-    const code = templates[Config.getDefaultLanguage()];
+    const { statementName, solutionName, solutionCode } = problemFiles(
+      problem,
+      Config.getDefaultLanguage(),
+    );
 
     const directory = path.join(workspaceFolder, dirName);
-    const statementPath = path.join(directory, this.getFileName(problem, "md"));
-    const solutionPath = path.join(
-      directory,
-      this.getFileName(problem, this.getFileExtension()),
-    );
+    const statementPath = path.join(directory, statementName);
+    const solutionPath = path.join(directory, solutionName);
 
     // Refresh the statement and input, but never replace a solution the user
     // may have started.
     await Promise.all([
       fs.promises.writeFile(statementPath, markdown),
-      writeFileIfMissing(solutionPath, code),
+      writeFileIfMissing(solutionPath, solutionCode),
       options.input
         ? fs.promises.writeFile(
             path.join(directory, "input.txt"),
@@ -102,42 +103,5 @@ export class FileService {
     ]);
 
     return { statementPath, solutionPath };
-  }
-
-  private getFileExtension(): string {
-    const language = Config.getDefaultLanguage();
-    const extensions: Record<string, string> = {
-      python: "py",
-      javascript: "js",
-      typescript: "ts",
-      java: "java",
-      cpp: "cpp",
-    };
-    return extensions[language] || "txt";
-  }
-
-  private getFileName(problem: Problem, extension: string): string {
-    if (problem.source === "adventOfCode") {
-      const [, dayNumber] = problem.id.split("/");
-      if (!dayNumber) {
-        throw new Error("Invalid Advent of Code problem ID");
-      }
-
-      // Handle if dayNumber already includes "day" prefix
-      const cleanDay = dayNumber.replace(/^day/, "");
-      return `day${cleanDay.padStart(2, "0")}.${extension}`;
-    }
-
-    // For other sources, create a slug from the source name
-    const sourceSlug = problem.source
-      .replace(/([A-Z])/g, "-$1")
-      .toLowerCase()
-      .replace(/^-/, "");
-
-    if (problem.id) {
-      return `${sourceSlug}-${problem.id}.${extension}`;
-    }
-
-    return `${sourceSlug}.${extension}`;
   }
 }
