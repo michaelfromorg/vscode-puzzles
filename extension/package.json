@@ -112,7 +112,7 @@
     "esbuild": "^0.28.2",
     "oxlint": "^1.96.0",
     "prettier": "^3.10.2",
-    "typescript": "<6.1",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }
 }
