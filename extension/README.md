@@ -79,7 +79,7 @@ This project was originally being part at Microsoft's VS Code hackathon. It is a
 - Removed r/dailyprogrammer: the subreddit is inactive and Reddit blocks unauthenticated requests
 - Project Euler: problems render with their LaTeX intact, and the newest problems are available as soon as they're published
 - Coding Bat: random problems come from across the whole Python or Java track, based on your default language
-- Advent of Code: part two is included once you've unlocked it, and the input download is optional
+- Advent of Code: supports the 12-day format used since 2025, includes part two once you've unlocked it, and makes the input download optional
 
 ### 1.3.0
 

@@ -10,6 +10,33 @@ export interface AdventOfCodeDay {
   day: number;
 }
 
+const FIRST_YEAR = 2015;
+// Advent of Code shortened to 12 puzzles a year starting in 2025.
+const FIRST_TWELVE_DAY_YEAR = 2025;
+// Puzzles unlock at midnight US Eastern Standard Time, which AoC treats as a
+// fixed UTC-5 all December.
+const UNLOCK_UTC_OFFSET_MS = -5 * 60 * 60 * 1000;
+
+/**
+ * The last day of `year` whose puzzle is out at `now`, or 0 if none are.
+ */
+export function latestReleasedDay(year: number, now: Date): number {
+  if (year < FIRST_YEAR) {
+    return 0;
+  }
+  const totalDays = year >= FIRST_TWELVE_DAY_YEAR ? 12 : 25;
+  const unlockClock = new Date(now.getTime() + UNLOCK_UTC_OFFSET_MS);
+  const currentYear = unlockClock.getUTCFullYear();
+
+  if (year < currentYear) {
+    return totalDays;
+  }
+  if (year > currentYear || unlockClock.getUTCMonth() !== 11) {
+    return 0;
+  }
+  return Math.min(unlockClock.getUTCDate(), totalDays);
+}
+
 function sessionHeaders(session?: string): Record<string, string> {
   return session ? { Cookie: `session=${session}` } : {};
 }

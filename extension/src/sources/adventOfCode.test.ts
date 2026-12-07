@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parsePuzzle } from "./adventOfCode";
+import { latestReleasedDay, parsePuzzle } from "./adventOfCode";
 
 // Same structure as adventofcode.com puzzle pages, with made-up text.
 const PART_ONE = `<article class="day-desc"><h2>--- Day 3: Tinsel Tangle ---</h2><p>The elves need <em>help</em>.</p><pre><code>1 2
@@ -32,5 +32,40 @@ describe("parsePuzzle", () => {
     expect(() => parsePuzzle(page())).toThrow(
       "Could not find a puzzle description on the Advent of Code page",
     );
+  });
+});
+
+describe("latestReleasedDay", () => {
+  it("allows all 25 days of years before 2025", () => {
+    expect(latestReleasedDay(2024, new Date("2026-12-06T12:00:00Z"))).toBe(25);
+  });
+
+  it("allows only 12 days from 2025 on", () => {
+    expect(latestReleasedDay(2025, new Date("2026-12-06T12:00:00Z"))).toBe(12);
+  });
+
+  it("allows days released so far in the current December", () => {
+    expect(latestReleasedDay(2026, new Date("2026-12-06T12:00:00Z"))).toBe(6);
+  });
+
+  it("does not unlock a day until midnight EST", () => {
+    // 04:59 UTC on Dec 7 is still 23:59 on Dec 6 in EST.
+    expect(latestReleasedDay(2026, new Date("2026-12-07T04:59:00Z"))).toBe(6);
+  });
+
+  it("unlocks a day at midnight EST", () => {
+    expect(latestReleasedDay(2026, new Date("2026-12-07T05:00:00Z"))).toBe(7);
+  });
+
+  it("stops at the last puzzle after it is released", () => {
+    expect(latestReleasedDay(2026, new Date("2026-12-20T12:00:00Z"))).toBe(12);
+  });
+
+  it("has nothing for the current year before December", () => {
+    expect(latestReleasedDay(2026, new Date("2026-11-30T12:00:00Z"))).toBe(0);
+  });
+
+  it("has nothing before Advent of Code began", () => {
+    expect(latestReleasedDay(2014, new Date("2026-12-06T12:00:00Z"))).toBe(0);
   });
 });
