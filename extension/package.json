@@ -109,6 +109,7 @@
     "@types/mustache": "^4.2.6",
     "@types/node": "^22.20.7",
     "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
     "oxlint": "^1.96.0",
     "prettier": "^3.10.2",
