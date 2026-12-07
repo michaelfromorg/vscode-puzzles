@@ -15,7 +15,8 @@ export type ProblemSource =
   | "adventOfCode"
   | "codeforces"
   | "kattis"
-  | "leetcode";
+  | "leetcode"
+  | "rosalind";
 
 export type SupportedLanguage =
   "python" | "javascript" | "typescript" | "java" | "cpp";

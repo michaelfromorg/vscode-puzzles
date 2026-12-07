@@ -19,6 +19,10 @@ import {
 } from "./sources/kattis";
 import { fetchLeetCodeDaily } from "./sources/leetcode";
 import { fetchProjectEulerProblem } from "./sources/projectEuler";
+import {
+  fetchRosalindProblem,
+  parseProblemId as parseRosalindProblemId,
+} from "./sources/rosalind";
 import { Problem } from "./types";
 import { Logger } from "./utils/logger";
 
@@ -150,6 +154,20 @@ export function activate(context: vscode.ExtensionContext): void {
     },
     "extsn.getLeetCodeDaily": () =>
       createProblem(() => fetchLeetCodeDaily(Config.getDefaultLanguage())),
+    "extsn.getRosalind": async () => {
+      const id = await vscode.window.showInputBox({
+        prompt:
+          "Enter a problem ID (like dna) or URL, or leave empty for a random problem",
+        validateInput: (value) =>
+          value === "" || parseRosalindProblemId(value)
+            ? null
+            : "Use the problem's ID from its URL, like dna",
+      });
+      if (id === undefined) {
+        return;
+      }
+      await createProblem(() => fetchRosalindProblem(id || undefined));
+    },
     "extsn.setAoCSession": promptForAoCSession,
     "extsn.getAdventOfCode": async () => {
       const day = await getAdventOfCodeProblem();

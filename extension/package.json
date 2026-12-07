@@ -104,6 +104,11 @@
         "category": "Puzzles"
       },
       {
+        "command": "extsn.getRosalind",
+        "title": "Rosalind",
+        "category": "Puzzles"
+      },
+      {
         "command": "extsn.getAdventOfCode",
         "title": "Advent of Code",
         "category": "Puzzles"
