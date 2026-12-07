@@ -10,9 +10,5 @@ export interface Problem {
 export type ProblemSource = "projectEuler" | "codingBat" | "adventOfCode";
 
 export type SupportedLanguage =
-  | "python"
-  | "javascript"
-  | "typescript"
-  | "java"
-  | "cpp";
+  "python" | "javascript" | "typescript" | "java" | "cpp";
 export type TemplateFormat = "markdown" | "text";
