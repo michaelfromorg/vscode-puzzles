@@ -89,6 +89,11 @@
         "category": "Puzzles"
       },
       {
+        "command": "extsn.getCodeforces",
+        "title": "Codeforces",
+        "category": "Puzzles"
+      },
+      {
         "command": "extsn.getAdventOfCode",
         "title": "Advent of Code",
         "category": "Puzzles"

@@ -6,7 +6,8 @@ export async function fetchText(
   headers: Record<string, string> = {},
 ): Promise<string> {
   const response = await fetch(url, {
-    headers: { "User-Agent": USER_AGENT, ...headers },
+    // Codeforces' bot check rejects every request that lacks an Accept header.
+    headers: { "User-Agent": USER_AGENT, Accept: "*/*", ...headers },
     signal: AbortSignal.timeout(15_000),
   });
   if (!response.ok) {

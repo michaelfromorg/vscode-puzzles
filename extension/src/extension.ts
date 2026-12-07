@@ -8,6 +8,10 @@ import {
   fetchAdventOfCodeInput,
   fetchAdventOfCodePuzzle,
 } from "./sources/adventOfCode";
+import {
+  fetchCodeforcesProblem,
+  parseProblemId as parseCodeforcesProblemId,
+} from "./sources/codeforces";
 import { fetchCodingBatProblem } from "./sources/codingBat";
 import { fetchProjectEulerProblem } from "./sources/projectEuler";
 import { Problem } from "./types";
@@ -43,6 +47,15 @@ export function activate(context: vscode.ExtensionContext): void {
         "markdown.showPreviewToSide",
         vscode.Uri.file(statementPath),
       );
+      if (problem.notice) {
+        void vscode.window
+          .showWarningMessage(problem.notice, "Open in Browser")
+          .then((choice) => {
+            if (choice) {
+              void vscode.env.openExternal(vscode.Uri.parse(problem.url));
+            }
+          });
+      }
     } catch (error) {
       logger.error("Failed to create problem", error);
       vscode.window.showErrorMessage(
@@ -102,6 +115,20 @@ export function activate(context: vscode.ExtensionContext): void {
           Config.getDefaultLanguage() === "python" ? "python" : "java",
         ),
       ),
+    "extsn.getCodeforces": async () => {
+      const id = await vscode.window.showInputBox({
+        prompt:
+          "Enter a problem ID (like 1850B), or leave empty for a random problem",
+        validateInput: (value) =>
+          value === "" || parseCodeforcesProblemId(value)
+            ? null
+            : "Use a contest number and problem letter, like 1850B",
+      });
+      if (id === undefined) {
+        return;
+      }
+      await createProblem(() => fetchCodeforcesProblem(id || undefined));
+    },
     "extsn.setAoCSession": promptForAoCSession,
     "extsn.getAdventOfCode": async () => {
       const day = await getAdventOfCodeProblem();
