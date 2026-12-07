@@ -27,16 +27,26 @@ export async function getAdventOfCodeProblem(): Promise<
     prompt: "Enter year (2015-present)",
     placeHolder: `${defaultYear}`,
     validateInput: (value: string) => {
-      if (value === "") return null; // Allow empty for default
+      if (value === "") {
+        return null;
+      } // Allow empty for default
       const year = parseInt(value);
-      if (isNaN(year)) return "Please enter a valid year";
-      if (year < 2015) return "Advent of Code started in 2015";
-      if (year > currentYear) return "Cannot select future years";
+      if (isNaN(year)) {
+        return "Please enter a valid year";
+      }
+      if (year < 2015) {
+        return "Advent of Code started in 2015";
+      }
+      if (year > currentYear) {
+        return "Cannot select future years";
+      }
       return null;
     },
   });
 
-  if (yearInput === undefined) return undefined; // User cancelled
+  if (yearInput === undefined) {
+    return undefined;
+  } // User cancelled
 
   const year = yearInput === "" ? defaultYear : parseInt(yearInput);
 
@@ -67,10 +77,16 @@ export async function getAdventOfCodeProblem(): Promise<
     prompt: "Enter day (1-25)",
     placeHolder: `${defaultDay}`,
     validateInput: (value: string) => {
-      if (value === "") return null; // Allow empty for default
+      if (value === "") {
+        return null;
+      } // Allow empty for default
       const day = parseInt(value);
-      if (isNaN(day)) return "Please enter a valid day";
-      if (day < 1 || day > 25) return "Day must be between 1 and 25";
+      if (isNaN(day)) {
+        return "Please enter a valid day";
+      }
+      if (day < 1 || day > 25) {
+        return "Day must be between 1 and 25";
+      }
       if (year === currentYear && currentMonth === 12 && day > maxDay) {
         if (currentHour === 0) {
           return "Next puzzle unlocks at midnight EST";
@@ -81,7 +97,9 @@ export async function getAdventOfCodeProblem(): Promise<
     },
   });
 
-  if (dayInput === undefined) return undefined; // User cancelled
+  if (dayInput === undefined) {
+    return undefined;
+  } // User cancelled
 
   const day = dayInput === "" ? defaultDay : parseInt(dayInput);
 

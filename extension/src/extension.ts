@@ -57,7 +57,7 @@ export function activate(context: vscode.ExtensionContext): void {
               "Advent of Code session cookie saved successfully!",
             );
           }
-        } catch (error) {
+        } catch {
           vscode.window.showErrorMessage(
             "Invalid session cookie. Please check your cookie and try again.",
           );
