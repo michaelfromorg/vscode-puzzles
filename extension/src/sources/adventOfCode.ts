@@ -37,8 +37,10 @@ export function latestReleasedDay(year: number, now: Date): number {
   return Math.min(unlockClock.getUTCDate(), totalDays);
 }
 
-function sessionHeaders(session?: string): Record<string, string> {
-  return session ? { Cookie: `session=${session}` } : {};
+function withSession(session?: string): {
+  headers: Record<string, string>;
+} {
+  return { headers: session ? { Cookie: `session=${session}` } : {} };
 }
 
 /**
@@ -90,7 +92,7 @@ export async function fetchAdventOfCodePuzzle(
 ): Promise<Problem> {
   const url = `${BASE_URL}/${year}/day/${day}`;
   const { title, problem } = parsePuzzle(
-    await fetchText(url, sessionHeaders(session)),
+    await fetchText(url, withSession(session)),
   );
   return {
     source: "adventOfCode",
@@ -108,6 +110,6 @@ export async function fetchAdventOfCodeInput(
 ): Promise<string> {
   return fetchText(
     `${BASE_URL}/${year}/day/${day}/input`,
-    sessionHeaders(session),
+    withSession(session),
   );
 }

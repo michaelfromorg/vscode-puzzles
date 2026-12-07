@@ -4,6 +4,7 @@ import * as vscode from "vscode";
 import { Config } from "../config";
 import { renderProblemMarkdown, templates } from "../templates";
 import { Problem } from "../types";
+import { writeFileIfMissing } from "../utils/fs";
 import { Logger } from "../utils/logger";
 
 interface CreateProblemOptions {
@@ -24,17 +25,18 @@ export class FileService {
     return FileService.instance;
   }
 
+  /** Writes the problem's files and returns the paths of the statement and solution. */
   async createProblemFiles(
     problem: Problem,
     options: CreateProblemOptions = {},
-  ): Promise<void> {
+  ): Promise<{ statementPath: string; solutionPath: string }> {
     const workspaceFolder = this.getWorkspaceFolder();
     if (!workspaceFolder) {
       throw new Error("No workspace folder open");
     }
 
     const dirName = this.createDirectory(workspaceFolder, options.date);
-    await this.writeFiles(problem, dirName, workspaceFolder, options);
+    return this.writeFiles(problem, dirName, workspaceFolder, options);
   }
 
   private getWorkspaceFolder(): string | undefined {
@@ -72,31 +74,34 @@ export class FileService {
     dirName: string,
     workspaceFolder: string,
     options: CreateProblemOptions = {},
-  ): Promise<void> {
+  ): Promise<{ statementPath: string; solutionPath: string }> {
     const markdown = renderProblemMarkdown(
       problem,
       this.formatDate(new Date()),
     );
     const code = templates[Config.getDefaultLanguage()];
 
-    const files = [
-      { name: this.getFileName(problem, "md"), content: markdown },
-      {
-        name: this.getFileName(problem, this.getFileExtension()),
-        content: code,
-      },
-    ];
-
-    if (options.input) {
-      files.push({ name: "input.txt", content: options.input });
-    }
-
-    await Promise.all(
-      files.map(async (file) => {
-        const filePath = path.join(workspaceFolder, dirName, file.name);
-        await fs.promises.writeFile(filePath, file.content);
-      }),
+    const directory = path.join(workspaceFolder, dirName);
+    const statementPath = path.join(directory, this.getFileName(problem, "md"));
+    const solutionPath = path.join(
+      directory,
+      this.getFileName(problem, this.getFileExtension()),
     );
+
+    // Refresh the statement and input, but never replace a solution the user
+    // may have started.
+    await Promise.all([
+      fs.promises.writeFile(statementPath, markdown),
+      writeFileIfMissing(solutionPath, code),
+      options.input
+        ? fs.promises.writeFile(
+            path.join(directory, "input.txt"),
+            options.input,
+          )
+        : undefined,
+    ]);
+
+    return { statementPath, solutionPath };
   }
 
   private getFileExtension(): string {

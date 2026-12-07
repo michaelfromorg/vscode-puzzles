@@ -8,8 +8,21 @@ import {
   fetchAdventOfCodeInput,
   fetchAdventOfCodePuzzle,
 } from "./sources/adventOfCode";
+import {
+  fetchCodeforcesProblem,
+  parseProblemId as parseCodeforcesProblemId,
+} from "./sources/codeforces";
 import { fetchCodingBatProblem } from "./sources/codingBat";
+import {
+  fetchKattisProblem,
+  parseProblemId as parseKattisProblemId,
+} from "./sources/kattis";
+import { fetchLeetCodeDaily } from "./sources/leetcode";
 import { fetchProjectEulerProblem } from "./sources/projectEuler";
+import {
+  fetchRosalindProblem,
+  parseProblemId as parseRosalindProblemId,
+} from "./sources/rosalind";
 import { Problem } from "./types";
 import { Logger } from "./utils/logger";
 
@@ -33,8 +46,25 @@ export function activate(context: vscode.ExtensionContext): void {
         },
         fetchProblem,
       );
-      await fileService.createProblemFiles(problem, options);
-      vscode.window.showInformationMessage("Problem created! Get to solving.");
+      const { statementPath, solutionPath } =
+        await fileService.createProblemFiles(problem, options);
+      // Solution on the left, rendered problem statement beside it.
+      await vscode.window.showTextDocument(vscode.Uri.file(solutionPath), {
+        viewColumn: vscode.ViewColumn.One,
+      });
+      await vscode.commands.executeCommand(
+        "markdown.showPreviewToSide",
+        vscode.Uri.file(statementPath),
+      );
+      if (problem.notice) {
+        void vscode.window
+          .showWarningMessage(problem.notice, "Open in Browser")
+          .then((choice) => {
+            if (choice) {
+              void vscode.env.openExternal(vscode.Uri.parse(problem.url));
+            }
+          });
+      }
     } catch (error) {
       logger.error("Failed to create problem", error);
       vscode.window.showErrorMessage(
@@ -94,6 +124,50 @@ export function activate(context: vscode.ExtensionContext): void {
           Config.getDefaultLanguage() === "python" ? "python" : "java",
         ),
       ),
+    "extsn.getCodeforces": async () => {
+      const id = await vscode.window.showInputBox({
+        prompt:
+          "Enter a problem ID (like 1850B), or leave empty for a random problem",
+        validateInput: (value) =>
+          value === "" || parseCodeforcesProblemId(value)
+            ? null
+            : "Use a contest number and problem letter, like 1850B",
+      });
+      if (id === undefined) {
+        return;
+      }
+      await createProblem(() => fetchCodeforcesProblem(id || undefined));
+    },
+    "extsn.getKattis": async () => {
+      const id = await vscode.window.showInputBox({
+        prompt:
+          "Enter a problem ID (like twostones) or URL, or leave empty for a random problem",
+        validateInput: (value) =>
+          value === "" || parseKattisProblemId(value)
+            ? null
+            : "Use the problem's ID from its URL, like twostones",
+      });
+      if (id === undefined) {
+        return;
+      }
+      await createProblem(() => fetchKattisProblem(id || undefined));
+    },
+    "extsn.getLeetCodeDaily": () =>
+      createProblem(() => fetchLeetCodeDaily(Config.getDefaultLanguage())),
+    "extsn.getRosalind": async () => {
+      const id = await vscode.window.showInputBox({
+        prompt:
+          "Enter a problem ID (like dna) or URL, or leave empty for a random problem",
+        validateInput: (value) =>
+          value === "" || parseRosalindProblemId(value)
+            ? null
+            : "Use the problem's ID from its URL, like dna",
+      });
+      if (id === undefined) {
+        return;
+      }
+      await createProblem(() => fetchRosalindProblem(id || undefined));
+    },
     "extsn.setAoCSession": promptForAoCSession,
     "extsn.getAdventOfCode": async () => {
       const day = await getAdventOfCodeProblem();
