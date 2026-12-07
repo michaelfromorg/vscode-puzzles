@@ -4,7 +4,7 @@ vscode-puzzle is a super simple Visual Studio Code add-on that collects a proble
 
 ## Features
 
-vscode-puzzle currently supports problems from r/dailyprogrammer, Project Euler, and Coding Bat. It fetches a random problem for any of those three sites, creates a folder, and stores both a markdown file with the problem description and creates a `.py` file for you to begin your solution. Here's an example of an output.
+vscode-puzzle currently supports problems from Project Euler, Coding Bat, and Advent of Code. It fetches a random problem for any of those three sites, creates a folder, and stores both a markdown file with the problem description and creates a `.py` file for you to begin your solution. Here's an example of an output.
 
 ![Displaying the problem](assets/creates-problem.png)
 
