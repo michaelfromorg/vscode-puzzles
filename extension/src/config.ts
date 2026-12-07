@@ -4,12 +4,6 @@ import { SupportedLanguage, TemplateFormat } from "./types";
 export class Config {
   private static readonly SECTION = "puzzles";
 
-  static getBaseUrl(): string {
-    return process.env["NODE_ENV"] === "development"
-      ? "http://localhost:8000"
-      : "https://api.puzzles.michaeldemar.co";
-  }
-
   static getDefaultLanguage(): SupportedLanguage {
     const language = vscode.workspace
       .getConfiguration(this.SECTION)

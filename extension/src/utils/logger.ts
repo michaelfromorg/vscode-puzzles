@@ -22,7 +22,7 @@ export class Logger {
   error(message: string, error?: unknown): void {
     this.log(
       "ERROR",
-      `${message}: ${error instanceof Error ? error.message : String(error)}`
+      `${message}: ${error instanceof Error ? error.message : String(error)}`,
     );
   }
 

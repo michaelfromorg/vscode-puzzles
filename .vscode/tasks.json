@@ -7,14 +7,17 @@
       "isBackground": true,
       "problemMatcher": {
         "owner": "typescript",
-        "pattern": "$tsc",
+        "pattern": {
+          "regexp": "^✘ \\[ERROR\\] (.*)$",
+          "message": 1
+        },
         "background": {
           "activeOnStart": true,
           "beginsPattern": {
-            "regexp": "(.*?)"
+            "regexp": "build started"
           },
           "endsPattern": {
-            "regexp": "Watching for file changes"
+            "regexp": "watching for changes"
           }
         }
       },
