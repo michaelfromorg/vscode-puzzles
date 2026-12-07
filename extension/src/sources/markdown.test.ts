@@ -13,6 +13,15 @@ describe("htmlToMarkdown", () => {
     );
   });
 
+  it("collapses line wrapping inside preserved math", () => {
+    const markdown = htmlToMarkdown("<p>Given $(1\n    \\leq N)$ stones.</p>", {
+      baseUrl: "https://example.com/",
+      preserveMath: true,
+    });
+
+    expect(markdown).toBe("Given $(1 \\leq N)$ stones.");
+  });
+
   it("resolves relative image URLs against the base URL", () => {
     const markdown = htmlToMarkdown(
       '<img src="resources/images/0150.gif" alt="">',

@@ -43,7 +43,9 @@ export function htmlToMarkdown(
   const mathSegments: string[] = [];
   if (preserveMath) {
     source = source.replace(MATH_PATTERN, (segment) => {
-      mathSegments.push(segment);
+      // Source HTML often wraps lines inside formulas; TeX ignores the
+      // whitespace, but Markdown would carry the indentation along.
+      mathSegments.push(segment.replace(/\s+/g, " "));
       return `PUZZLESMATH${mathSegments.length - 1}X`;
     });
   }
@@ -53,4 +55,9 @@ export function htmlToMarkdown(
     /PUZZLESMATH(\d+)X/g,
     (_, index: string) => mathSegments[Number(index)] ?? "",
   );
+}
+
+/** A labelled fenced block for sample input or output, kept verbatim. */
+export function sampleBlock(label: string, text: string): string {
+  return `${label}:\n\n\`\`\`\n${text.trim()}\n\`\`\``;
 }

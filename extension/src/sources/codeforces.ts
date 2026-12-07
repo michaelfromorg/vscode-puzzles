@@ -1,7 +1,7 @@
 import { HTMLElement, parse } from "node-html-parser";
 import { Problem } from "../types";
 import { fetchText, pickRandom } from "./http";
-import { htmlToMarkdown } from "./markdown";
+import { htmlToMarkdown, sampleBlock } from "./markdown";
 
 const BASE_URL = "https://codeforces.com";
 const SAMPLES_PLACEHOLDER = "PUZZLESSAMPLES";
@@ -82,7 +82,7 @@ function formatSamples(statement: HTMLElement): string {
       const label = pre.parentNode.classList.contains("input")
         ? "Input"
         : "Output";
-      return `${label}:\n\n\`\`\`\n${sampleText(pre)}\n\`\`\``;
+      return sampleBlock(label, sampleText(pre));
     });
   return blocks.length > 0 ? `### Example\n\n${blocks.join("\n\n")}` : "";
 }

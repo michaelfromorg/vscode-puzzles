@@ -94,6 +94,11 @@
         "category": "Puzzles"
       },
       {
+        "command": "extsn.getKattis",
+        "title": "Kattis",
+        "category": "Puzzles"
+      },
+      {
         "command": "extsn.getAdventOfCode",
         "title": "Advent of Code",
         "category": "Puzzles"

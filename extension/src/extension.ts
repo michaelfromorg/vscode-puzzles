@@ -13,6 +13,10 @@ import {
   parseProblemId as parseCodeforcesProblemId,
 } from "./sources/codeforces";
 import { fetchCodingBatProblem } from "./sources/codingBat";
+import {
+  fetchKattisProblem,
+  parseProblemId as parseKattisProblemId,
+} from "./sources/kattis";
 import { fetchProjectEulerProblem } from "./sources/projectEuler";
 import { Problem } from "./types";
 import { Logger } from "./utils/logger";
@@ -128,6 +132,20 @@ export function activate(context: vscode.ExtensionContext): void {
         return;
       }
       await createProblem(() => fetchCodeforcesProblem(id || undefined));
+    },
+    "extsn.getKattis": async () => {
+      const id = await vscode.window.showInputBox({
+        prompt:
+          "Enter a problem ID (like twostones) or URL, or leave empty for a random problem",
+        validateInput: (value) =>
+          value === "" || parseKattisProblemId(value)
+            ? null
+            : "Use the problem's ID from its URL, like twostones",
+      });
+      if (id === undefined) {
+        return;
+      }
+      await createProblem(() => fetchKattisProblem(id || undefined));
     },
     "extsn.setAoCSession": promptForAoCSession,
     "extsn.getAdventOfCode": async () => {
