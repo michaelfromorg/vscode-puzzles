@@ -1,0 +1,44 @@
+# Publishes the extension to the VS Code Marketplace with Trusted Publishing
+# (OIDC), so no token is stored anywhere. The Marketplace publisher has a
+# policy that trusts this repository and this workflow file name: renaming
+# this file breaks publishing until the policy is updated to match.
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: extension
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+
+      - name: Check the tag matches the extension version
+        if: github.ref_type == 'tag'
+        run: |
+          version="v$(node -p 'require("./package.json").version')"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm run check
+      - run: npx vsce publish --oidc
