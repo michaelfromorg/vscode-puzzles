@@ -10,7 +10,12 @@ export interface Problem {
 }
 
 export type ProblemSource =
-  "projectEuler" | "codingBat" | "adventOfCode" | "codeforces" | "kattis";
+  | "projectEuler"
+  | "codingBat"
+  | "adventOfCode"
+  | "codeforces"
+  | "kattis"
+  | "leetcode";
 
 export type SupportedLanguage =
   "python" | "javascript" | "typescript" | "java" | "cpp";

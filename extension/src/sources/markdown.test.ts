@@ -22,6 +22,26 @@ describe("htmlToMarkdown", () => {
     expect(markdown).toBe("Given $(1 \\leq N)$ stones.");
   });
 
+  it("keeps the line breaks of preformatted blocks that contain markup", () => {
+    const markdown = htmlToMarkdown(
+      "<pre>\n<strong>Input:</strong> n = 2\n<strong>Output:</strong> 4\n</pre>",
+      { baseUrl: "https://example.com/" },
+    );
+
+    expect(markdown).toBe("```\nInput: n = 2\nOutput: 4\n```");
+  });
+
+  it("writes superscripts inside inline code as carets", () => {
+    const markdown = htmlToMarkdown(
+      "<p><code>n &lt;= 10<sup>5</sup></code></p>",
+      {
+        baseUrl: "https://example.com/",
+      },
+    );
+
+    expect(markdown).toBe("`n <= 10^5`");
+  });
+
   it("resolves relative image URLs against the base URL", () => {
     const markdown = htmlToMarkdown(
       '<img src="resources/images/0150.gif" alt="">',

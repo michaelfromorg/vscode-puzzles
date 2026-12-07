@@ -17,6 +17,7 @@ import {
   fetchKattisProblem,
   parseProblemId as parseKattisProblemId,
 } from "./sources/kattis";
+import { fetchLeetCodeDaily } from "./sources/leetcode";
 import { fetchProjectEulerProblem } from "./sources/projectEuler";
 import { Problem } from "./types";
 import { Logger } from "./utils/logger";
@@ -147,6 +148,8 @@ export function activate(context: vscode.ExtensionContext): void {
       }
       await createProblem(() => fetchKattisProblem(id || undefined));
     },
+    "extsn.getLeetCodeDaily": () =>
+      createProblem(() => fetchLeetCodeDaily(Config.getDefaultLanguage())),
     "extsn.setAoCSession": promptForAoCSession,
     "extsn.getAdventOfCode": async () => {
       const day = await getAdventOfCodeProblem();

@@ -99,6 +99,11 @@
         "category": "Puzzles"
       },
       {
+        "command": "extsn.getLeetCodeDaily",
+        "title": "LeetCode Daily",
+        "category": "Puzzles"
+      },
+      {
         "command": "extsn.getAdventOfCode",
         "title": "Advent of Code",
         "category": "Puzzles"

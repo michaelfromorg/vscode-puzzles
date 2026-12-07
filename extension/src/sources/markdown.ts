@@ -10,6 +10,13 @@ const nhm = new NodeHtmlMarkdown(
   },
 );
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 const MATH_PATTERN = /\$\$[\s\S]+?\$\$|\$[^$]+?\$/g;
 
 interface HtmlToMarkdownOptions {
@@ -26,7 +33,29 @@ export function htmlToMarkdown(
   html: string,
   { baseUrl, preserveMath = false }: HtmlToMarkdownOptions,
 ): string {
-  const root = parse(html);
+  // Parse <pre> contents as markup (the parser keeps them raw by default) so
+  // the blocks can be flattened below.
+  const root = parse(html, {
+    blockTextElements: { script: true, noscript: true, style: true },
+  });
+
+  // Markdown shows HTML inside code literally, so write 10<sup>5</sup> as 10^5.
+  for (const code of root.querySelectorAll("code, pre")) {
+    for (const sup of code.querySelectorAll("sup")) {
+      sup.replaceWith(`^${sup.text}`);
+    }
+    for (const sub of code.querySelectorAll("sub")) {
+      sub.replaceWith(`_${sub.text}`);
+    }
+  }
+  // Preformatted blocks with markup inside (LeetCode bolds "Input:" in its
+  // examples) would lose their line breaks; keep them as plain fenced text.
+  for (const pre of root.querySelectorAll("pre")) {
+    pre.set_content(
+      `<code>${escapeHtml(pre.text.replace(/^\n|\n$/g, ""))}</code>`,
+    );
+  }
+
   for (const [selector, attribute] of [
     ["img", "src"],
     ["a", "href"],
