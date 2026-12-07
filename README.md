@@ -73,6 +73,11 @@ From `extension/`, run `npm ci`, then `npm run check` (typecheck, lint, and test
 
 This project was originally being part at Microsoft's VS Code hackathon. It is actively under early development; if you're interested in helping grow this project, please [file a ticket](https://github.com/michaelfromyeg/vscode-puzzle/issues) or [open a pull request](https://github.com/michaelfromyeg/vscode-puzzle/pulls)!
 
+### 2.1.1
+
+- Java solutions now compile: the file and class share a name (e.g. `Codeforces4A.java` with `public class Codeforces4A`)
+- Removed the `puzzles.templateFormat` setting, which had no effect
+
 ### 2.1.0
 
 - New sources: Codeforces, Kattis, the LeetCode daily problem, and Rosalind
