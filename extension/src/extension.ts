@@ -33,8 +33,16 @@ export function activate(context: vscode.ExtensionContext): void {
         },
         fetchProblem,
       );
-      await fileService.createProblemFiles(problem, options);
-      vscode.window.showInformationMessage("Problem created! Get to solving.");
+      const { statementPath, solutionPath } =
+        await fileService.createProblemFiles(problem, options);
+      // Solution on the left, rendered problem statement beside it.
+      await vscode.window.showTextDocument(vscode.Uri.file(solutionPath), {
+        viewColumn: vscode.ViewColumn.One,
+      });
+      await vscode.commands.executeCommand(
+        "markdown.showPreviewToSide",
+        vscode.Uri.file(statementPath),
+      );
     } catch (error) {
       logger.error("Failed to create problem", error);
       vscode.window.showErrorMessage(

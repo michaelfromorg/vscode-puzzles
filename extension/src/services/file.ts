@@ -24,17 +24,18 @@ export class FileService {
     return FileService.instance;
   }
 
+  /** Writes the problem's files and returns the paths of the statement and solution. */
   async createProblemFiles(
     problem: Problem,
     options: CreateProblemOptions = {},
-  ): Promise<void> {
+  ): Promise<{ statementPath: string; solutionPath: string }> {
     const workspaceFolder = this.getWorkspaceFolder();
     if (!workspaceFolder) {
       throw new Error("No workspace folder open");
     }
 
     const dirName = this.createDirectory(workspaceFolder, options.date);
-    await this.writeFiles(problem, dirName, workspaceFolder, options);
+    return this.writeFiles(problem, dirName, workspaceFolder, options);
   }
 
   private getWorkspaceFolder(): string | undefined {
@@ -72,7 +73,7 @@ export class FileService {
     dirName: string,
     workspaceFolder: string,
     options: CreateProblemOptions = {},
-  ): Promise<void> {
+  ): Promise<{ statementPath: string; solutionPath: string }> {
     const markdown = renderProblemMarkdown(
       problem,
       this.formatDate(new Date()),
@@ -97,6 +98,12 @@ export class FileService {
         await fs.promises.writeFile(filePath, file.content);
       }),
     );
+
+    const [statement, solution] = files;
+    return {
+      statementPath: path.join(workspaceFolder, dirName, statement!.name),
+      solutionPath: path.join(workspaceFolder, dirName, solution!.name),
+    };
   }
 
   private getFileExtension(): string {
