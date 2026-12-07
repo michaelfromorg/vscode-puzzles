@@ -2,7 +2,7 @@
 
 <h3 style="text-align: center"><i>Puzzles</i> allows you to sharpen your coding skills inside of <i>your tailored Visual Studio Code environment</i> and add <i>your own tests</i>.</h3><br />
 
-Solve problems from [Project Euler](https://projecteuler.net/), [Coding Bat](https://codingbat.com/java), and [Advent of Code](https://adventofcode.com) in a fully-featured IDE, rather than a ```<textarea />``` (ugh), and write custom test cases, akin to a real job interview... which is the whole point of your practice anyway!
+Solve problems from [Project Euler](https://projecteuler.net/), [Coding Bat](https://codingbat.com/java), [Advent of Code](https://adventofcode.com), [Codeforces](https://codeforces.com/problemset), [Kattis](https://open.kattis.com/), the [LeetCode](https://leetcode.com/) daily problem, and [Rosalind](https://rosalind.info/) in a fully-featured IDE, rather than a ```<textarea />``` (ugh), and write custom test cases, akin to a real job interview... which is the whole point of your practice anyway!
 
 Use Puzzles to **prepare for technical interviews** and start **solving coding problems** like you would in actual interviews today!
 
@@ -13,7 +13,7 @@ Use Puzzles to **prepare for technical interviews** and start **solving coding p
 </p>
 <br />
 
-_Want to practice LeetCode specifically?_ Check out [this](https://marketplace.visualstudio.com/items?itemName=LeetCode.vscode-leetcode) extension instead! It should be what you're after... though Puzzles likely can help you as well!
+_Want to practice LeetCode specifically?_ Puzzles fetches the LeetCode daily problem, but for the full problem set and submitting solutions, check out [this](https://marketplace.visualstudio.com/items?itemName=LeetCode.vscode-leetcode) extension instead!
 
 _Like this project?_ Leave a review [here](https://marketplace.visualstudio.com/items?itemName=michaelfromyeg.vscode-puzzle) or a star on [GitHub](https://github.com/michaelfromyeg/vscode-puzzle).
 
@@ -40,7 +40,7 @@ See this in practice (and code along with me) [here](https://github.com/michaelf
 
 ## Features
 
-As mentioned, _Puzzles_ currently supports problems from [Project Euler](https://projecteuler.net/), [Coding Bat](https://codingbat.com/java), and [Advent of Code](https://adventofcode.com). It fetches a user-specified or random problem for any of those three sites, straight from your machine (there's no Puzzles server in between), creates a folder, and stores both a Markdown file with the problem description and creates a `.[py|js|ts|java|cpp]` file for you to begin your solution. For Advent of Code, it also has the ability to fetch your problem input.
+As mentioned, _Puzzles_ currently supports problems from [Project Euler](https://projecteuler.net/), [Coding Bat](https://codingbat.com/java), [Advent of Code](https://adventofcode.com), [Codeforces](https://codeforces.com/problemset), [Kattis](https://open.kattis.com/), the [LeetCode](https://leetcode.com/) daily problem, and [Rosalind](https://rosalind.info/). It fetches a user-specified or random problem from any of those sites, straight from your machine (there's no Puzzles server in between), creates a folder, and stores both a Markdown file with the problem description and creates a `.[py|js|ts|java|cpp]` file for you to begin your solution, then opens the two side by side. Fetching a problem again refreshes the description but never touches your solution. For Advent of Code, it also has the ability to fetch your problem input.
 
 An outline of planned features is below!
 
@@ -72,6 +72,14 @@ From `extension/`, run `npm ci`, then `npm run check` (typecheck, lint, and test
 ## Release Notes
 
 This project was originally being part at Microsoft's VS Code hackathon. It is actively under early development; if you're interested in helping grow this project, please [file a ticket](https://github.com/michaelfromyeg/vscode-puzzle/issues) or [open a pull request](https://github.com/michaelfromyeg/vscode-puzzle/pulls)!
+
+### 2.1.0
+
+- New sources: Codeforces, Kattis, the LeetCode daily problem, and Rosalind
+- Codeforces often blocks automated requests for problem statements; when it does, the problem file links to the problem instead and Puzzles offers to open it in your browser
+- The solution and the problem statement open side by side after a problem is created
+- Fetching a problem again no longer overwrites your solution
+- Code blocks, superscripts in code, and line-wrapped formulas render more cleanly
 
 ### 2.0.0
 
