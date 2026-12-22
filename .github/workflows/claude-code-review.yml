@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: claude-code-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  claude-review:
+    # Only my own PRs: forks and Dependabot don't get the token, and each review
+    # uses my Claude subscription.
+    if: github.event.pull_request.user.login == 'michaelfromyeg' && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write # exchanged for the Claude GitHub App token that posts the review
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Run Claude Code Review
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Review this pull request. Look for, in order of importance:
+            - Bugs and broken edge cases
+            - Security problems
+            - Behavior changes without test coverage
+            - Violations of the repository's CLAUDE.md or AGENTS.md, if it has one
+
+            Read the surrounding code before reporting a problem, and only report ones you
+            can back up with a file and line. Skip praise, summaries of the diff and style
+            nitpicks. Read the existing PR comments first and don't repeat points that were
+            already fixed or answered.
+
+            Use `gh pr comment` with your Bash tool to leave your review as one comment on
+            the PR. If you found nothing worth fixing, say so in one line.
+          claude_args: '--allowed-tools "Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Read,Grep,Glob"'
