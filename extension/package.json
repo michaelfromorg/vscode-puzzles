@@ -118,12 +118,12 @@
   },
   "devDependencies": {
     "@types/mustache": "^4.2.6",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "@types/vscode": "^1.95.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
-    "oxlint": "^1.96.0",
-    "prettier": "^3.10.2",
+    "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
