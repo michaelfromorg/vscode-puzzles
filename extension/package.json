@@ -6,7 +6,7 @@
   "description": "A VS Code extension to work on coding interview problems in your local text editor.",
   "scripts": {
     "vscode:prepublish": "npm run esbuild-base -- --minify",
-    "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
+    "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --target=node20.18",
     "esbuild": "npm run esbuild-base -- --sourcemap",
     "watch": "npm run esbuild-base -- --sourcemap --watch",
     "typecheck": "tsc -p ./ --noEmit",
@@ -118,7 +118,7 @@
   },
   "devDependencies": {
     "@types/mustache": "^4.2.6",
-    "@types/node": "^22.20.8",
+    "@types/node": "~20.17.58",
     "@types/vscode": "^1.95.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
@@ -130,6 +130,12 @@
   "overrides": {
     "@vscode/vsce": {
       "minimatch": "^11.0.10"
+    },
+    "vitest": {
+      "@types/node": "$@types/node"
+    },
+    "vite": {
+      "@types/node": "$@types/node"
     }
   }
 }
