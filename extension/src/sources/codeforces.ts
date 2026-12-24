@@ -79,7 +79,7 @@ function formatSamples(statement: HTMLElement): string {
     .querySelectorAll(".sample-test")
     .flatMap((test) => test.querySelectorAll(".input pre, .output pre"))
     .map((pre) => {
-      const label = pre.parentNode.classList.contains("input")
+      const label = pre.parentNode?.classList.contains("input")
         ? "Input"
         : "Output";
       return sampleBlock(label, sampleText(pre));

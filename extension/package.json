@@ -6,7 +6,7 @@
   "description": "A VS Code extension to work on coding interview problems in your local text editor.",
   "scripts": {
     "vscode:prepublish": "npm run esbuild-base -- --minify",
-    "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
+    "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --target=node20.18",
     "esbuild": "npm run esbuild-base -- --sourcemap",
     "watch": "npm run esbuild-base -- --sourcemap --watch",
     "typecheck": "tsc -p ./ --noEmit",
@@ -42,7 +42,7 @@
   },
   "engines": {
     "vscode": "^1.95.0",
-    "node": "^22.0.0"
+    "node": "^26.0.0"
   },
   "main": "./out/extension.js",
   "contributes": {
@@ -114,22 +114,31 @@
   "dependencies": {
     "mustache": "^4.2.0",
     "node-html-markdown": "^2.0.0",
-    "node-html-parser": "^6.1.13"
+    "node-html-parser": "^9.0.22"
   },
   "devDependencies": {
     "@types/mustache": "^4.2.6",
-    "@types/node": "^22.20.7",
+    "@types/node": "~20.17.58",
     "@types/vscode": "^1.95.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
-    "oxlint": "^1.96.0",
-    "prettier": "^3.10.2",
+    "oxlint": "^1.98.0",
+    "prettier": "^3.10.3",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
   "overrides": {
     "@vscode/vsce": {
       "minimatch": "^11.0.10"
+    },
+    "vitest": {
+      "@types/node": "$@types/node"
+    },
+    "vite": {
+      "@types/node": "$@types/node"
+    },
+    "node-html-markdown": {
+      "node-html-parser": "$node-html-parser"
     }
   }
 }
