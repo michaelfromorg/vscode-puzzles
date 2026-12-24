@@ -114,7 +114,7 @@
   "dependencies": {
     "mustache": "^4.2.0",
     "node-html-markdown": "^2.0.0",
-    "node-html-parser": "^6.1.13"
+    "node-html-parser": "^9.0.22"
   },
   "devDependencies": {
     "@types/mustache": "^4.2.6",
@@ -136,6 +136,9 @@
     },
     "vite": {
       "@types/node": "$@types/node"
+    },
+    "node-html-markdown": {
+      "node-html-parser": "$node-html-parser"
     }
   }
 }
