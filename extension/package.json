@@ -42,7 +42,7 @@
   },
   "engines": {
     "vscode": "^1.95.0",
-    "node": "^22.0.0"
+    "node": "^26.0.0"
   },
   "main": "./out/extension.js",
   "contributes": {
